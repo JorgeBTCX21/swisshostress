@@ -8,7 +8,7 @@ const vm = require('vm');
 const root = path.join(__dirname, '..');
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ['data/fr.js', 'data/de.js', 'data/fr-advanced.js', 'data/de-advanced.js']) {
+for (const f of ['data/fr.js', 'data/de.js', 'data/fr-advanced.js', 'data/de-advanced.js', 'data/fr-eng.js', 'data/de-eng.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
 }
 
@@ -26,12 +26,13 @@ function add(lang, text, isPara) {
   out.set(lang + '|' + key, { lang, key, speak, speaker });
 }
 
-for (const course of [ctx.window.COURSE_FR, ctx.window.COURSE_DE]) {
+for (const course of [ctx.window.COURSE_FR, ctx.window.COURSE_DE, ctx.window.COURSE_FR_ENG, ctx.window.COURSE_DE_ENG]) {
+  const lang = course.audio || course.id;
   for (const lv of course.levels) {
     for (const u of lv.units) {
-      for (const it of [...u.words, ...u.phrases]) add(course.id, it.t);
+      for (const it of [...u.words, ...u.phrases]) add(lang, it.t);
     }
-    if (lv.reading) lv.reading.text.split('\n').filter((p) => p.trim()).forEach((p) => add(course.id, p, true));
+    if (lv.reading) lv.reading.text.split('\n').filter((p) => p.trim()).forEach((p) => add(lang, p, true));
   }
 }
 // Frases de prueba de Ajustes

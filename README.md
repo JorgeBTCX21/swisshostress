@@ -3,7 +3,7 @@
 App para aprender **francés (Suiza romanda)** y **alemán suizo** orientada a hostelería: recepción, restaurante/bar y gestión de eventos.
 
 ## Qué incluye
-- 2 secciones (Français / Deutsch), 5 niveles cada una (A1, A2, B1, B2, C1).
+- 2 secciones: **Turismo y hostelería** e **Ingeniería** (sensores y medición de presión), cada una en francés y alemán, con 5 niveles (A1, A2, B1, B2, C1).
 - Por nivel: 4 unidades (Recepción, Restaurante, Eventos y Especial Suiza / Schwiizerdütsch) + 1 texto largo.
 - Juegos: elegir significado, traducir, escuchar y elegir, **dictado (escucha y escribe la palabra que falta)**, ordenar frases.
 - Lecturas con 3 modos: leer con audio, **escucha y completa los huecos**, preguntas de comprensión.

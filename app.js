@@ -2,13 +2,17 @@
 (() => {
   'use strict';
 
-  const COURSES = { fr: window.COURSE_FR, de: window.COURSE_DE };
+  const COURSES = { fr: window.COURSE_FR, de: window.COURSE_DE, fr_eng: window.COURSE_FR_ENG, de_eng: window.COURSE_DE_ENG };
+  const SECTIONS = [
+    { id: 'tour', icon: '🏨', title: 'Turismo y hostelería', sub: 'Recepción · Restaurante · Eventos · Especial Suiza', courses: ['fr', 'de'] },
+    { id: 'eng', icon: '⚙️', title: 'Ingeniería', sub: 'Sensores y medición de presión · Laboratorio · Calidad · Proyectos', courses: ['fr_eng', 'de_eng'] }
+  ];
   const KEY = 'swisshost.v1';
   const DEFAULTS = {
     xp: 0, streak: 0, lastDay: null,
     today: { day: null, xp: 0 },
     stars: {}, reading: {},
-    mistakes: { fr: [], de: [] },
+    mistakes: {},
     settings: { slow: false, sfx: true, goal: 50 }
   };
   const RANKS = [
@@ -24,9 +28,10 @@
       const s = JSON.parse(localStorage.getItem(KEY) || '{}');
       Object.assign(base, s);
       base.settings = Object.assign(clone(DEFAULTS.settings), s.settings || {});
-      base.mistakes = Object.assign({ fr: [], de: [] }, s.mistakes || {});
+      base.mistakes = Object.assign({}, s.mistakes || {});
       base.today = s.today || base.today;
     } catch (e) { /* estado corrupto: empezar de cero */ }
+    Object.keys(COURSES).forEach((k) => { if (!Array.isArray(base.mistakes[k])) base.mistakes[k] = []; });
     return base;
   }
   let S = load();
@@ -93,7 +98,7 @@
     for (const b of new TextEncoder().encode(text)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
     return h.toString(16).padStart(8, '0');
   }
-  const audioUrl = (text, c) => `audio/${c}/${fnv1a(clean(text).trim())}.mp3`;
+  const audioUrl = (text, c) => `audio/${COURSES[c].audio || c}/${fnv1a(clean(text).trim())}.mp3`;
   const player = new Audio();
   player.preload = 'auto';
   let seqToken = null;
@@ -360,9 +365,9 @@
         <div class="bar"><i style="width:${Math.min(100, tx / goal * 100)}%"></i></div>
         ${tx >= goal ? '<div class="small" style="margin-top:6px;color:var(--ok)">¡Objetivo cumplido hoy! 🎉</div>' : ''}
       </div>
-      ${card('fr')}
-      ${card('de')}
-      <p class="muted small" style="text-align:center">Recepción · Restaurante · Eventos · Especial Suiza</p>`;
+      ${SECTIONS.map((sec) => `
+        <div class="section-head"><span>${sec.icon}</span><div><h3>${sec.title}</h3><div class="muted small">${sec.sub}</div></div></div>
+        ${sec.courses.map(card).join('')}`).join('')}`;
   }
 
   function viewCourse() {
@@ -370,7 +375,7 @@
     let html = `
       <div class="topbar">
         <button class="icon-btn" onclick="A.go('home')" aria-label="Volver">‹</button>
-        <div><h2>${c.flag} ${c.name}</h2><div class="muted small">${c.subtitle}</div></div>
+        <div><h2>${c.section === 'eng' ? '⚙️' : '🏨'} ${c.flag} ${c.name}</h2><div class="muted small">${c.subtitle}</div></div>
       </div>`;
     c.levels.forEach((lv, li) => {
       const open = levelUnlocked(V.c, li);
@@ -727,7 +732,7 @@
     setGoal(v) { S.settings.goal = +v; save(); },
     reset() {
       if (confirm('¿Seguro que quieres borrar todo tu progreso? No se puede deshacer.')) {
-        S = clone(DEFAULTS); save(); toast('Progreso borrado'); go('home');
+        localStorage.removeItem(KEY); S = load(); save(); toast('Progreso borrado'); go('home');
       }
     }
   };

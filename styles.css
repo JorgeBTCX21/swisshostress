@@ -217,3 +217,10 @@ select { font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var
 /* En las lecciones, el botón Comprobar/Continuar siempre abajo, junto al pulgar */
 #app:has(.lesson-top) { display: flex; flex-direction: column; padding-bottom: 0; }
 #app:has(.lesson-top) .lesson-foot { margin-top: auto; }
+
+/* Secciones de la portada y tarjetas de Ingeniería */
+.section-head { display: flex; align-items: center; gap: 10px; margin: 22px 0 10px; }
+.section-head > span { font-size: 28px; }
+.section-head h3 { font-size: 20px; }
+.lang-card.fr_eng { background: linear-gradient(135deg, #0f766e, #2dd4bf); }
+.lang-card.de_eng { background: linear-gradient(135deg, #334155, #64748b); }
