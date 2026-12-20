@@ -1,6 +1,6 @@
 // Service worker: guarda la app en caché para que funcione sin conexión.
 // Sube el número de versión cada vez que cambies el contenido para que el iPhone lo actualice.
-const CACHE = 'swisshostress-v3';
+const CACHE = 'swisshostress-v4';
 const AUDIO_CACHE = 'swisshostress-audio-v1'; // los MP3 no cambian: se conservan entre versiones
 const FILES = [
   './', './index.html', './styles.css', './app.js',

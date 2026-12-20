@@ -9,7 +9,7 @@
     today: { day: null, xp: 0 },
     stars: {}, reading: {},
     mistakes: { fr: [], de: [] },
-    settings: { slow: false, unlockAll: false, sfx: true, goal: 50 }
+    settings: { slow: false, sfx: true, goal: 50 }
   };
   const RANKS = [
     [0, '🧳 Becario/a'], [150, '🛎️ Recepcionista'], [400, '🍽️ Jefe/a de sala'],
@@ -208,9 +208,7 @@
   const unitKey = (c, li, ui) => `${c}/${li}/${ui}`;
   const unitStars = (c, li, ui) => S.stars[unitKey(c, li, ui)] || 0;
   function levelUnlocked(c, li) {
-    if (li === 0 || S.settings.unlockAll) return true;
-    const prev = COURSES[c].levels[li - 1];
-    return prev.units.every((_, ui) => unitStars(c, li - 1, ui) > 0);
+    return true; // todos los niveles (A1–C1) abiertos desde el principio
   }
   function courseProgress(c) {
     let got = 0, max = 0;
@@ -593,7 +591,6 @@
         <button class="icon-btn" onclick="A.go('home')" aria-label="Volver">‹</button><h2>⚙️ Ajustes</h2></div>
       ${sw('slow', 'Audio más lento', 'Reproduce todas las frases un poco más despacio')}
       ${sw('sfx', 'Efectos de sonido', 'Sonidos de acierto y error')}
-      ${sw('unlockAll', 'Desbloquear todos los niveles', 'Para saltar directamente a A2 o B1')}
       <div class="setting"><div style="flex:1"><b>Objetivo diario</b></div>
         <select onchange="A.setGoal(this.value)">${[30, 50, 100, 150].map((g) => `<option value="${g}" ${S.settings.goal === g ? 'selected' : ''}>${g} XP</option>`).join('')}</select></div>
       <div class="section-title">Audio</div>
